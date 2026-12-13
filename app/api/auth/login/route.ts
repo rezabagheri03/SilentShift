@@ -28,5 +28,10 @@ export async function POST(req: Request) {
 
   const token = await signSession({ sub: user.username, uid: user.uid });
   await setSessionCookie(token);
+
+  // Design shows "آخرین ورود" on the dashboard, so keep the timestamp fresh.
+  const { db } = await import("@/lib/db");
+  db.prepare("UPDATE admins SET last_login_at = ? WHERE id = ?").run(new Date().toISOString(), user.uid);
+
   return ok({ username: user.username });
 }

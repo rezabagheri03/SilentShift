@@ -26,6 +26,20 @@ const config: Config = {
           hover: "#C49B2F",
           on: "#000000",
         },
+        // Admin panel palette (Figma "Admin Panel Handoff" 237:4428)
+        admin: {
+          gold: "#C9A84C",
+          goldHover: "#D9BA5E",
+          goldSoft: "#30291A",
+          card: "#171717",
+          cardAlt: "#262626",
+          line: "#262626",
+          ok: "#91E0AC",
+          okBg: "#173823",
+          info: "#A7D1FF",
+          infoBg: "#20364C",
+          danger: "#F87171",
+        },
         // Semi-transparent overlays
         overlay: {
           soft: "rgba(255,255,255,0.2)",

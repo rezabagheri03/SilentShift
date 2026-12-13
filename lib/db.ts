@@ -225,6 +225,25 @@ const MIGRATIONS: { id: string; sql: string }[] = [
       UPDATE articles SET updated_at = COALESCE(published_at, created_at) WHERE updated_at IS NULL;
     `,
   },
+  {
+    id: "011_article_status",
+    sql: `
+      ALTER TABLE articles ADD COLUMN status TEXT NOT NULL DEFAULT 'published';
+      CREATE INDEX IF NOT EXISTS idx_articles_status ON articles(status);
+    `,
+  },
+  {
+    id: "012_contact_message_read",
+    sql: `
+      ALTER TABLE contact_messages ADD COLUMN is_read INTEGER NOT NULL DEFAULT 0;
+    `,
+  },
+  {
+    id: "013_admin_last_login",
+    sql: `
+      ALTER TABLE admins ADD COLUMN last_login_at TEXT;
+    `,
+  },
 ];
 
 function migrate(d: Database.Database) {

@@ -4,7 +4,7 @@ import { bulkGetArticleTagsMap, getArticleTags } from "@/lib/repos/tags";
 
 const ARTICLE_COLUMNS = [
   "slug", "title", "excerpt", "body", "cover_url", "author",
-  "category_id", "read_time_minutes", "published_at",
+  "category_id", "read_time_minutes", "published_at", "status",
 ] as const;
 
 const BASE_SELECT = `
@@ -12,6 +12,8 @@ const BASE_SELECT = `
   FROM articles a
   LEFT JOIN categories c ON c.id = a.category_id
 `;
+
+const PUBLIC_ONLY = "a.status = 'published'";
 
 export function listArticles(opts: {
   category?: string;
@@ -21,6 +23,9 @@ export function listArticles(opts: {
   page?: number;
   limit?: number;
   q?: string;
+  author?: string;
+  status?: string;
+  includeUnpublished?: boolean;
 }): Paginated<Article> {
   const page = Math.max(1, opts.page ?? 1);
   const limit = Math.min(500, Math.max(1, opts.limit ?? 10));
@@ -30,6 +35,15 @@ export function listArticles(opts: {
   const params: Record<string, unknown> = {};
   const joins: string[] = [];
 
+  if (!opts.includeUnpublished) where.push(PUBLIC_ONLY);
+  if (opts.status) {
+    where.push("a.status = @status");
+    params.status = opts.status;
+  }
+  if (opts.author) {
+    where.push("a.author = @author");
+    params.author = opts.author;
+  }
   if (opts.category) {
     where.push("c.slug = @category");
     params.category = opts.category;
@@ -83,12 +97,25 @@ export function listArticles(opts: {
   return { items, page, limit, total, total_pages: Math.max(1, Math.ceil(total / limit)) };
 }
 
-/** Pure fetch — no side effects. Use this everywhere internally. */
+/** Pure fetch — no side effects. Public: unpublished articles are not reachable. */
 export function getArticleBySlug(slug: string): Article | null {
-  const row = db.prepare(`${BASE_SELECT} WHERE a.slug = ?`).get(slug) as Article | undefined;
+  const row = db.prepare(`${BASE_SELECT} WHERE a.slug = ? AND ${PUBLIC_ONLY}`).get(slug) as Article | undefined;
   if (!row) return null;
   row.tags = getArticleTags(row.id);
   return row;
+}
+
+/** Admin/status aggregate for the list tabs. */
+export function countArticlesByStatus(): Record<string, number> {
+  const rows = db
+    .prepare("SELECT status, COUNT(*) AS n FROM articles GROUP BY status")
+    .all() as { status: string; n: number }[];
+  const out: Record<string, number> = { all: 0, published: 0, draft: 0, scheduled: 0 };
+  for (const r of rows) {
+    out[r.status] = r.n;
+    out.all += r.n;
+  }
+  return out;
 }
 
 /** Explicit view-count bump, called only by the public page route. */
@@ -110,7 +137,7 @@ export function getRelatedArticles(articleId: number, limit = 3): Article[] {
   const rows = db
     .prepare(
       `${BASE_SELECT}
-       WHERE a.id != @articleId AND (@cat IS NULL OR a.category_id = @cat)
+       WHERE a.id != @articleId AND ${PUBLIC_ONLY} AND (@cat IS NULL OR a.category_id = @cat)
        ORDER BY a.published_at DESC LIMIT @limit`
     )
     .all({ articleId, cat: target.category_id, limit }) as Article[];
@@ -129,12 +156,13 @@ export function createArticle(input: {
   category_id?: number | null;
   read_time_minutes?: number | null;
   published_at?: string;
+  status?: string;
 }): Article {
   const info = db
     .prepare(
-      `INSERT INTO articles (slug, title, excerpt, body, cover_url, author, category_id, read_time_minutes, published_at, updated_at)
+      `INSERT INTO articles (slug, title, excerpt, body, cover_url, author, category_id, read_time_minutes, published_at, status, updated_at)
        VALUES (@slug, @title, @excerpt, @body, @cover_url, @author, @category_id, @read_time_minutes,
-         COALESCE(@published_at, CURRENT_TIMESTAMP), COALESCE(@published_at, CURRENT_TIMESTAMP))`
+         COALESCE(@published_at, CURRENT_TIMESTAMP), @status, COALESCE(@published_at, CURRENT_TIMESTAMP))`
     )
     .run({
       slug: input.slug,
@@ -146,8 +174,9 @@ export function createArticle(input: {
       category_id: input.category_id ?? null,
       read_time_minutes: input.read_time_minutes ?? null,
       published_at: input.published_at ?? null,
+      status: input.status ?? "published",
     });
-  return getArticleBySlug(input.slug) ?? ({ id: Number(info.lastInsertRowid) } as Article);
+  return getArticleById(Number(info.lastInsertRowid)) ?? ({ id: Number(info.lastInsertRowid) } as Article);
 }
 
 export function deleteArticle(id: number): boolean {
@@ -172,6 +201,7 @@ export function updateArticle(
     category_id: number | null;
     read_time_minutes: number | null;
     published_at: string;
+    status: string;
   }>
 ): boolean {
   const rawKeys = Object.keys(patch);

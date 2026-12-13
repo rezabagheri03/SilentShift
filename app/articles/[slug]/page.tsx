@@ -26,6 +26,15 @@ export const dynamic = "force-dynamic";
 
 const SITE = SITE_URL;
 
+/** Route params can arrive percent-encoded (Persian slugs); decode safely. */
+function safeSlug(value: string): string {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return value;
+  }
+}
+
 function articleOg(slug: string, title: string) {
   const relative = `/og/articles/${slug}.jpg`;
   if (!fs.existsSync(path.join(process.cwd(), "public", relative))) return undefined;
@@ -34,7 +43,7 @@ function articleOg(slug: string, title: string) {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const article = getArticleBySlug(slug);
+  const article = getArticleBySlug(safeSlug(slug));
   if (!article) notFound();
   return pageMetadata({
     title: article.title,
@@ -51,7 +60,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function ArticlePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const article = getArticleBySlug(slug);
+  const article = getArticleBySlug(safeSlug(slug));
   if (!article) notFound();
   const relatedArticles = getRelatedArticles(article.id, 3);
   const mosaicArticles = listArticles({ limit: 2 }).items;

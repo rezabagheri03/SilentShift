@@ -17,6 +17,7 @@ export default function AdminMessages() {
 
   useEffect(() => {
     apiGet<Data>("/api/admin/messages").then(setData);
+    fetch("/api/admin/messages/read", { method: "POST" }).catch(() => {});
   }, []);
 
   async function removeMessage(id: number) {

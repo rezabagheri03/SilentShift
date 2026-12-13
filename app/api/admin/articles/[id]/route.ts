@@ -19,6 +19,8 @@ const PatchBody = z.object({
   category_id: z.number().int().nullable().optional(),
   read_time_minutes: z.number().int().min(1).nullable().optional(),
   tag_ids: z.array(z.number().int()).optional(),
+  status: z.enum(["published", "draft", "scheduled"]).optional(),
+  published_at: z.string().optional(),
 });
 
 export async function GET(_req: Request, { params }: { params: Promise<{ id: string }> }) {

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { DownloadIcon } from "@/components/ui/Icons";
 
 export function BackupButton() {
   const [busy, setBusy] = useState(false);
@@ -31,9 +32,12 @@ export function BackupButton() {
     <button
       onClick={download}
       disabled={busy}
-      className="text-text-secondary hover:text-brand transition-colors disabled:opacity-50"
+      className="flex items-center gap-3 w-full h-[46px] px-3 rounded-lg text-[14px] text-white hover:bg-admin-cardAlt transition-colors disabled:opacity-50"
     >
-      {busy ? "…" : "پشتیبان‌گیری ⬇"}
+      <span className="text-text-secondary">
+        <DownloadIcon size={18} />
+      </span>
+      <span className="flex-1 text-right">{busy ? "در حال آماده‌سازی…" : "پشتیبان‌گیری"}</span>
     </button>
   );
 }

@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 
 const inputBase =
-  "w-full bg-bg border border-border rounded-md px-3 py-2 text-d-body-sm text-text-primary outline-none focus:border-brand transition-colors";
+  "w-full bg-[#101010] border border-[#3a3a3a] rounded-lg px-3 py-2.5 text-[13px] text-text-primary outline-none focus:border-admin-gold transition-colors";
 
 export function AdminInput({
   label,
@@ -105,14 +105,14 @@ export function AdminSelect({
 
 export function AdminCard({ children }: { children: ReactNode }) {
   return (
-    <div className="bg-surface border border-border rounded-lg p-6">{children}</div>
+    <div className="bg-admin-card border border-admin-line rounded-[10px] p-6">{children}</div>
   );
 }
 
 export function AdminTable({ children }: { children: ReactNode }) {
   return (
-    <div className="bg-surface border border-border rounded-lg overflow-hidden overflow-x-auto">
-      <table className="w-full text-d-body-sm">{children}</table>
+    <div className="bg-admin-card border border-admin-line rounded-[10px] overflow-hidden overflow-x-auto">
+      <table className="w-full text-[13px]">{children}</table>
     </div>
   );
 }

@@ -2,7 +2,13 @@
 
 import { useRouter } from "next/navigation";
 
-export default function LogoutButton() {
+export default function LogoutButton({
+  className = "text-text-secondary hover:text-brand transition-colors",
+  label = "خروج",
+}: {
+  className?: string;
+  label?: React.ReactNode;
+}) {
   const router = useRouter();
   return (
     <button
@@ -10,9 +16,11 @@ export default function LogoutButton() {
         await fetch("/api/auth/logout", { method: "POST" });
         router.replace("/admin/login");
       }}
-      className="text-text-secondary hover:text-brand transition-colors"
+      className={className}
+      aria-label="خروج"
+      title="خروج"
     >
-      خروج
+      {label}
     </button>
   );
 }

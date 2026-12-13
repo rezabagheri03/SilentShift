@@ -41,8 +41,11 @@ export type Article = {
   updated_at?: string | null;
   created_at: string;
   read_time_minutes?: number | null;
+  status: ArticleStatus;
   tags?: Tag[];
 };
+
+export type ArticleStatus = "published" | "draft" | "scheduled";
 
 export type Faq = { id: number; question: string; answer: string; sort_order: number };
 
@@ -53,6 +56,7 @@ export type ContactMessage = {
   subject: string | null;
   message: string;
   created_at: string;
+  is_read: number;
 };
 
 export type Paginated<T> = {

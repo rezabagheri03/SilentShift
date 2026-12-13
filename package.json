@@ -11,6 +11,7 @@
     "test": "tsx --test tests/*.test.ts",
     "seed": "tsx scripts/seed.ts",
     "seed:force": "tsx scripts/seed.ts --force",
+    "demo:seed": "tsx scripts/demo-seed.ts",
     "restore": "tsx scripts/restore.ts",
     "seo:indexnow": "node scripts/indexnow.mjs",
     "lint:js": "next lint"

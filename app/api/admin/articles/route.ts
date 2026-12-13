@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { ok, fail } from "@/lib/http";
 import { isAdmin } from "@/lib/auth";
-import { createArticle, listArticles } from "@/lib/repos/articles";
+import { createArticle, listArticles, countArticlesByStatus } from "@/lib/repos/articles";
 import { setArticleTags } from "@/lib/repos/tags";
 import { slugify } from "@/lib/utils";
 import { db } from "@/lib/db";
@@ -19,12 +19,29 @@ const Body = z.object({
   category_id: z.number().int().nullable().optional(),
   read_time_minutes: z.number().int().min(1).nullable().optional(),
   tag_ids: z.array(z.number().int()).optional(),
+  status: z.enum(["published", "draft", "scheduled"]).optional(),
+  published_at: z.string().optional(),
 });
 
-export async function GET() {
+export async function GET(req: Request) {
   const session = await isAdmin();
   if (!session) return fail("Unauthorized", 401);
-  return ok(listArticles({ limit: 500 }));
+  const url = new URL(req.url);
+  const status = url.searchParams.get("status") ?? undefined;
+  const q = url.searchParams.get("q") ?? undefined;
+  const category = url.searchParams.get("category") ?? undefined;
+  const author = url.searchParams.get("author") ?? undefined;
+  const page = Number(url.searchParams.get("page") ?? 1) || 1;
+  const list = listArticles({
+    limit: 10,
+    page,
+    status: status && status !== "all" ? status : undefined,
+    q,
+    category,
+    author,
+    includeUnpublished: true,
+  });
+  return ok({ ...list, counts: countArticlesByStatus() });
 }
 
 export async function POST(req: Request) {
