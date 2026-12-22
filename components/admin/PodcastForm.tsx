@@ -7,7 +7,6 @@ import { faDateNumeric, faNum, faTime, isoToDateInput, isoToTimeInput } from "@/
 import type { ArticleStatus, Category, Podcast, Tag } from "@/lib/types";
 import {
   CalendarIcon,
-  CheckCircleIcon,
   FolderIcon,
   HeadphonesIcon,
   ImageIcon,
@@ -82,7 +81,7 @@ function formatBytes(bytes: number): string {
 }
 
 const inputCls =
-  "w-full rounded-lg border border-[#414141] bg-[#171717] px-3 text-[14px] leading-5 text-white placeholder:text-[#a1a1aa] outline-none transition-colors focus:border-admin-gold";
+  "w-full rounded-[8px] border border-[#414141] bg-[#171717] px-3 text-[14px] leading-5 text-white placeholder:text-[#a1a1aa] outline-none transition-colors focus:border-admin-gold";
 
 function FieldLabel({ label, required }: { label: string; required?: boolean }) {
   return (
@@ -182,7 +181,7 @@ function PodcastEditorDateField({
 }) {
   const Icon = kind === "date" ? CalendarIcon : ClockIcon;
   return (
-    <div className={`relative flex h-10 w-full items-center gap-2 rounded-lg border border-[#414141] bg-[#171717] px-3 focus-within:border-admin-gold ${disabled ? "opacity-80" : ""}`}>
+    <div className={`relative flex h-10 w-full items-center gap-2 rounded-[8px] border border-[#414141] bg-[#171717] px-3 focus-within:border-admin-gold ${disabled ? "opacity-80" : ""}`}>
       <span className="shrink-0 text-admin-gold" aria-hidden="true"><Icon size={20} /></span>
       <span className={`min-w-0 flex-1 text-right text-[14px] leading-5 ${display ? "text-white" : "text-[#a1a1aa]"}`}>
         {display || placeholder}
@@ -204,10 +203,8 @@ function PodcastEditorDateField({
 }
 
 const WAVE_BARS = [
-  10, 22, 34, 18, 28, 36, 20, 14, 30, 26, 36, 16, 24, 32, 18, 28,
-  36, 22, 14, 32, 26, 36, 18, 24, 34, 20, 30, 16, 36, 24, 28, 14,
-  32, 22, 36, 18, 26, 34, 20, 28, 16, 32, 24, 36, 18, 30, 22, 14,
-  34, 26, 20, 32, 16, 28, 36, 22, 18, 30, 24, 14, 26, 20, 32, 16,
+  4, 24, 21, 24, 4, 19, 11, 9, 13, 23, 10, 32, 31, 7, 18, 6, 29, 29, 6, 18, 7, 31, 32, 10, 23,
+  13, 9, 11, 19, 4, 24, 21, 24, 4, 19, 11, 9, 13, 23, 10, 32, 31, 7, 18, 6, 29, 29, 6, 18, 7,
 ];
 
 function PodcastEditorAudio({
@@ -253,9 +250,9 @@ function PodcastEditorAudio({
       <div className="flex h-11 items-center gap-3">
         <span className="shrink-0 text-white" aria-hidden="true"><VolumeIcon /></span>
         <span className="shrink-0 text-[14px] leading-5 text-white" dir="ltr">{toTimeText(durationSeconds)}</span>
-        <div dir="ltr" className="flex h-10 min-w-0 flex-1 items-center justify-between" aria-hidden="true">
+        <div dir="ltr" className="flex h-10 min-w-0 flex-1 items-center justify-center gap-1" aria-hidden="true">
           {WAVE_BARS.map((h, i) => (
-            <span key={i} className="w-[4px] rounded-full" style={{ height: `${Math.round(h * 0.76)}px`, backgroundColor: i < 4 ? "#c9a84c" : "#d4d4d8" }} />
+            <span key={i} className="w-[3px] shrink-0 rounded-[2px]" style={{ height: `${h}px`, backgroundColor: i < 3 ? "#c9a84c" : "#747474" }} />
           ))}
         </div>
         <span className="w-6 shrink-0 text-[12px] leading-4 text-white" dir="ltr">{toClockText(elapsed)}</span>
@@ -268,11 +265,11 @@ function PodcastEditorAudio({
           {playing ? (
             <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1" /><rect x="14" y="4" width="5" height="16" rx="1" /></svg>
           ) : (
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5L7 4.5Z" /></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true"><path d="M7 4.5v15l13-7.5L7 4.5Z" /></svg>
           )}
         </button>
       </div>
-      <div className="mt-2 flex h-10 items-center gap-2 rounded-lg bg-admin-cardAlt px-2">
+      <div className="mt-2 flex h-10 items-center gap-2 rounded-[8px] bg-admin-cardAlt px-2">
         <span className="shrink-0 text-admin-gold" aria-hidden="true"><MusicIcon size={20} /></span>
         <span className="shrink-0 whitespace-nowrap text-[12px] leading-4 text-[#a1a1aa]" dir="ltr">
           {ext}{sizeLabel ? `  |  ${sizeLabel}` : ""}
@@ -285,7 +282,7 @@ function PodcastEditorAudio({
           target="_blank"
           rel="noopener noreferrer"
           aria-label="دانلود فایل صوتی"
-          className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-[#353535] text-[#d4d4d8] hover:text-white"
+          className="grid h-7 w-7 shrink-0 place-items-center rounded-[8px] bg-[#353535] text-white"
         >
           <DownloadIcon />
         </a>
@@ -293,7 +290,7 @@ function PodcastEditorAudio({
           type="button"
           onClick={onClear}
           aria-label="حذف فایل صوتی"
-          className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-[#353535] text-[#d4d4d8] hover:text-white"
+          className="grid h-7 w-7 shrink-0 place-items-center rounded-[8px] bg-[#353535] text-white"
         >
           <TrashIcon size={16} />
         </button>
@@ -322,7 +319,7 @@ function PodcastEditorChapterRow({
         placeholder="عنوان بخش را وارد کنید…"
         className={`${inputCls} h-11 min-w-0 flex-1`}
       />
-      <div className="relative flex h-10 w-[126px] shrink-0 items-center gap-2 rounded-lg border border-[#414141] bg-[#171717] px-3 focus-within:border-admin-gold">
+      <div className="relative flex h-10 w-[126px] shrink-0 items-center gap-2 rounded-[8px] border border-[#414141] bg-[#171717] px-3 focus-within:border-admin-gold">
         <span className="shrink-0 text-admin-gold" aria-hidden="true"><ClockIcon size={20} /></span>
         <div className="flex-1" />
         <input
@@ -339,7 +336,7 @@ function PodcastEditorChapterRow({
         type="button"
         onClick={onRemove}
         aria-label={`حذف بخش ${index + 1}`}
-        className="grid h-8 w-[32px] shrink-0 place-items-center rounded-lg text-[#a1a1aa] hover:text-white"
+        className="grid h-8 w-[32px] shrink-0 place-items-center rounded-[8px] text-[#a1a1aa] hover:text-white"
       >
         <XIcon size={18} />
       </button>
@@ -493,7 +490,7 @@ export function PodcastForm({ initial, onSaved }: Props) {
       {(error || message) && (
         <div
           role={error ? "alert" : "status"}
-          className={`rounded-lg border px-4 py-3 text-[14px] leading-5 ${
+          className={`rounded-[8px] border px-4 py-3 text-[14px] leading-5 ${
             error ? "border-admin-danger/40 bg-[#2c1717] text-admin-danger" : "border-admin-ok/40 bg-admin-okBg text-admin-ok"
           }`}
         >
@@ -544,7 +541,7 @@ export function PodcastForm({ initial, onSaved }: Props) {
           ) : (
             <>
               <HeaderAction
-                label={publishMode === "scheduled" ? "زمانبندی پادکست" : "انتشار پادکست"}
+                label={publishMode === "scheduled" ? "زمان‌بندی پادکست" : "انتشار پادکست"}
                 icon={<SendIcon size={20} />}
                 widthClass="w-[184px]"
                 disabled={saving || !canPublish}
@@ -554,7 +551,7 @@ export function PodcastForm({ initial, onSaved }: Props) {
                   : "border border-[#414141] bg-[#303030] text-[#a1a1aa]"}
               />
               <HeaderAction
-                label="ذخیره پیشنویس"
+                label="ذخیره پیش‌نویس"
                 icon={<SaveIcon />}
                 widthClass="w-[190px]"
                 disabled={saving}
@@ -575,7 +572,7 @@ export function PodcastForm({ initial, onSaved }: Props) {
 
       <div className="flex flex-col items-start gap-5 lg:flex-row">
         <div className="flex w-full min-w-0 flex-col gap-5 lg:flex-1">
-          <section className="flex flex-col gap-3 rounded-xl border border-admin-line bg-admin-card p-5">
+          <section className="flex flex-col gap-3 rounded-[12px] border border-admin-line bg-admin-card p-5">
             <div className="flex flex-col gap-2">
               <FieldLabel label="عنوان پادکست" required />
               <input
@@ -604,17 +601,20 @@ export function PodcastForm({ initial, onSaved }: Props) {
 
             <div className="grid grid-cols-[249fr_176fr_249fr] gap-4">
               <div className="flex flex-col gap-2">
-                <FieldLabel label="مدت زمان" />
-                <div className="relative flex h-10 items-center gap-2 rounded-lg border border-[#414141] bg-[#171717] px-3 focus-within:border-admin-gold">
-                  <span className="shrink-0 text-admin-gold" aria-hidden="true"><ClockIcon size={20} /></span>
-                  <div className="flex-1" />
-                  <input
-                    aria-label="مدت زمان"
-                    value={form.duration_text}
-                    onChange={(e) => set("duration_text", e.target.value)}
-                    placeholder="مثلاً ۲۸:۱۷"
-                    className="w-24 min-w-0 bg-transparent text-center text-[14px] leading-5 text-white placeholder:text-[#a1a1aa] outline-none"
-                  />
+                <FieldLabel label="فصل" required />
+                <div className="relative">
+                  <select
+                    aria-label="فصل"
+                    value={form.subtitle}
+                    onChange={(e) => set("subtitle", e.target.value)}
+                    className={`${inputCls} h-10 appearance-none pl-10`}
+                  >
+                    <option value="">انتخاب فصل</option>
+                    {seasonOptions.map((s) => <option key={s} value={s}>{s}</option>)}
+                  </select>
+                  <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#a1a1aa]" aria-hidden="true">
+                    <ChevronIcon />
+                  </span>
                 </div>
               </div>
               <div className="flex flex-col gap-2">
@@ -630,20 +630,17 @@ export function PodcastForm({ initial, onSaved }: Props) {
                 />
               </div>
               <div className="flex flex-col gap-2">
-                <FieldLabel label="فصل" required />
-                <div className="relative">
-                  <select
-                    aria-label="فصل"
-                    value={form.subtitle}
-                    onChange={(e) => set("subtitle", e.target.value)}
-                    className={`${inputCls} h-10 appearance-none pl-10`}
-                  >
-                    <option value="">انتخاب فصل</option>
-                    {seasonOptions.map((s) => <option key={s} value={s}>{s}</option>)}
-                  </select>
-                  <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#a1a1aa]" aria-hidden="true">
-                    <ChevronIcon />
-                  </span>
+                <FieldLabel label="مدت زمان" />
+                <div className="relative flex h-10 items-center gap-2 rounded-[8px] border border-[#414141] bg-[#171717] px-3 focus-within:border-admin-gold">
+                  <span className="shrink-0 text-admin-gold" aria-hidden="true"><ClockIcon size={20} /></span>
+                  <div className="flex-1" />
+                  <input
+                    aria-label="مدت زمان"
+                    value={form.duration_text}
+                    onChange={(e) => set("duration_text", e.target.value)}
+                    placeholder="مثلاً ۲۸:۱۷"
+                    className="w-24 min-w-0 bg-transparent text-center text-[14px] leading-5 text-white placeholder:text-[#a1a1aa] outline-none"
+                  />
                 </div>
               </div>
             </div>
@@ -667,11 +664,13 @@ export function PodcastForm({ initial, onSaved }: Props) {
                 <div className="flex min-h-[146px] flex-col items-center justify-center gap-2 rounded-[10px] border border-dashed border-[#656565] bg-[#171717] p-3">
                   <span className="text-white" aria-hidden="true"><MusicIcon size={28} /></span>
                   <p className="text-center text-[14px] leading-5 text-white">فایل صوتی اپیزود را بارگذاری کنید</p>
-                  <p className="text-center text-[12px] leading-4 text-[#a1a1aa]">MP3, M4A • حجم مجاز مطابق تنظیمات سرور</p>
+                  <p className="flex items-center gap-1 text-center text-[12px] leading-4 text-[#a1a1aa]">
+                    <span>حجم مجاز مطابق تنظیمات سرور</span><span>•</span><span dir="ltr">MP3, M4A</span>
+                  </p>
                   <button
                     type="button"
                     onClick={() => audioInput.current?.click()}
-                    className="inline-flex h-8 items-center gap-1 rounded-lg border border-admin-gold px-3 text-[14px] leading-5 text-admin-gold transition-colors hover:bg-admin-goldSoft"
+                    className="inline-flex h-8 items-center gap-1 rounded-[8px] border border-admin-gold px-3 text-[14px] leading-5 text-admin-gold transition-colors hover:bg-admin-goldSoft"
                   >
                     {uploading === "audio" ? "در حال آپلود…" : "انتخاب فایل"}
                     <UploadIcon />
@@ -690,17 +689,6 @@ export function PodcastForm({ initial, onSaved }: Props) {
                   className="hidden"
                   onChange={(e) => e.target.files?.[0] && upload("cover", e.target.files[0])}
                 />
-                <button
-                  type="button"
-                  onClick={() => coverInput.current?.click()}
-                  className="flex h-[150px] flex-1 flex-col items-center justify-center gap-2 rounded-[10px] border border-dashed border-[#656565] bg-[#171717] p-3 transition-colors hover:border-admin-gold"
-                >
-                  <span className="text-white" aria-hidden="true"><ImageIcon size={30} /></span>
-                  <span className="text-[14px] leading-5 text-white">
-                    {uploading === "cover" ? "در حال آپلود…" : form.cover_url ? "تغییر تصویر کاور" : "بارگذاری تصویر کاور"}
-                  </span>
-                  <span className="text-[12px] leading-4 text-[#a1a1aa]">JPG, PNG • نسبت پیشنهادی ۱:۱</span>
-                </button>
                 <div className="relative h-[150px] w-full overflow-hidden rounded-[10px] border border-[#414141] bg-[#252525] sm:w-[400px] sm:shrink-0">
                   {form.cover_url ? (
                     <>
@@ -711,17 +699,17 @@ export function PodcastForm({ initial, onSaved }: Props) {
                           type="button"
                           onClick={() => coverInput.current?.click()}
                           aria-label="ویرایش تصویر کاور"
-                          className="grid h-8 w-8 place-items-center rounded-lg bg-[#303030] text-[#d4d4d8] hover:text-white"
+                          className="grid h-8 w-8 place-items-center rounded-[8px] bg-[#303030] text-white"
                         >
-                          <PencilIcon size={16} />
+                          <PencilIcon size={18} />
                         </button>
                         <button
                           type="button"
                           onClick={() => set("cover_url", "")}
                           aria-label="حذف تصویر کاور"
-                          className="grid h-8 w-8 place-items-center rounded-lg bg-[#303030] text-[#d4d4d8] hover:text-white"
+                          className="grid h-8 w-8 place-items-center rounded-[8px] bg-[#303030] text-white"
                         >
-                          <TrashIcon size={16} />
+                          <TrashIcon size={18} />
                         </button>
                       </div>
                       <a
@@ -729,7 +717,7 @@ export function PodcastForm({ initial, onSaved }: Props) {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label="نمایش کاور در اندازه کامل"
-                        className="absolute bottom-2 left-2 grid h-8 w-8 place-items-center rounded-lg bg-[#303030] text-[#d4d4d8] hover:text-white"
+                        className="absolute bottom-2 left-2 grid h-8 w-8 place-items-center rounded-[8px] bg-[#303030] text-[#d4d4d8] hover:text-white"
                       >
                         <ExpandIcon />
                       </a>
@@ -741,11 +729,24 @@ export function PodcastForm({ initial, onSaved }: Props) {
                     </div>
                   )}
                 </div>
+                <button
+                  type="button"
+                  onClick={() => coverInput.current?.click()}
+                  className="flex h-[150px] flex-1 flex-col items-center justify-center gap-2 rounded-[10px] border border-dashed border-[#656565] bg-[#171717] p-3 transition-colors hover:border-admin-gold"
+                >
+                  <span className="text-white" aria-hidden="true"><ImageIcon size={30} /></span>
+                  <span className="text-[14px] leading-5 text-white">
+                    {uploading === "cover" ? "در حال آپلود…" : form.cover_url ? "تغییر تصویر کاور" : "بارگذاری تصویر کاور"}
+                  </span>
+                  <span className="flex items-center gap-1 text-[12px] leading-4 text-[#a1a1aa]">
+                    <span>نسبت پیشنهادی ۱:۱</span><span>•</span><span dir="ltr">JPG, PNG</span>
+                  </span>
+                </button>
               </div>
             </div>
           </section>
 
-          <section className="flex flex-col gap-3 rounded-xl border border-admin-line bg-admin-card p-5">
+          <section className="flex flex-col gap-3 rounded-[12px] border border-admin-line bg-admin-card p-5">
             <SectionHeading label="اطلاعات تکمیلی اپیزود" icon={<FileTextIcon />} />
 
             <div className="flex flex-col gap-2">
@@ -774,7 +775,7 @@ export function PodcastForm({ initial, onSaved }: Props) {
 
             <SectionHeading label="بخش‌بندی زمانی اپیزود" icon={<LayersIcon />} />
 
-            <div className="flex h-[30px] items-center gap-2 rounded-md bg-[#222222] px-1 text-[12px] leading-4 text-[#a1a1aa]">
+            <div className="flex h-[30px] items-center gap-3 rounded-[6px] bg-[#222222] px-1 text-[12px] leading-4 text-[#a1a1aa]">
               <span className="w-[30px] shrink-0 text-center">#</span>
               <span className="min-w-0 flex-1 text-right">عنوان بخش</span>
               <span className="w-[126px] shrink-0 text-center">زمان شروع</span>
@@ -796,7 +797,7 @@ export function PodcastForm({ initial, onSaved }: Props) {
             <button
               type="button"
               onClick={() => set("chapters", [...form.chapters, { title: "", start_seconds: 0 }])}
-              className="flex h-10 items-center justify-center gap-2 rounded-lg border border-[#414141] text-[14px] leading-5 text-admin-gold transition-colors hover:border-admin-gold hover:bg-admin-goldSoft"
+              className="flex h-10 items-center justify-center gap-2 rounded-[8px] border border-[#414141] text-[14px] leading-5 text-admin-gold transition-colors hover:border-admin-gold hover:bg-admin-goldSoft"
             >
               افزودن بخش جدید
               <PlusIcon />
@@ -804,18 +805,15 @@ export function PodcastForm({ initial, onSaved }: Props) {
           </section>
         </div>
 
-        <aside className="flex w-full shrink-0 flex-col gap-3 rounded-xl border border-admin-line bg-admin-card p-5 lg:w-[352px]">
+        <aside className="flex w-full shrink-0 flex-col gap-3 rounded-[12px] border border-admin-line bg-admin-card p-5 lg:w-[352px]">
           <SectionHeading label="وضعیت انتشار" icon={<LayersIcon />} />
           <Divider />
 
           {isEdit ? (
             <>
-              <div className="flex h-10 items-center gap-2 rounded-lg bg-[#203329] px-3">
+              <div className="flex h-10 items-center gap-2 rounded-[8px] bg-[#203329] px-3">
                 <span className="text-[14px] leading-5 text-white">وضعیت فعلی:</span>
-                <span className="flex items-center gap-1 text-[14px] leading-5 text-admin-ok">
-                  <CheckCircleIcon size={16} />
-                  {statusLabel(initial!.status)}
-                </span>
+                <span className="text-[14px] leading-5 text-admin-ok">{statusLabel(initial!.status)}</span>
               </div>
               <p className="text-[12px] leading-5 text-[#a1a1aa]">
                 {initial!.status === "published"
@@ -919,7 +917,7 @@ export function PodcastForm({ initial, onSaved }: Props) {
           <Divider />
 
           <SectionHeading label="برچسب‌ها" icon={<TagIcon />} />
-          <div className="flex min-h-[38px] flex-col gap-2 rounded-lg border border-[#414141] bg-[#171717] p-2 focus-within:border-admin-gold">
+          <div className="flex min-h-[38px] flex-col gap-2 rounded-[8px] border border-[#414141] bg-[#171717] p-2 focus-within:border-admin-gold">
             {selectedTags.length > 0 && (
               <div className="flex flex-wrap gap-1">
                 {selectedTags.map((t) => (

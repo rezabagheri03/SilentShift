@@ -60,7 +60,7 @@ function LoginInner() {
         <div className="h-px w-full bg-[#262626]" />
 
         <div className="w-full text-right">
-          <h1 className="text-[24px] leading-[34px] sm:text-[30px] sm:leading-[42px] font-medium text-white">
+          <h1 className="text-[24px] leading-[34px] sm:text-[30px] sm:leading-[42px] font-semibold text-white">
             ورود به پنل مدیریت
           </h1>
           <p className="mt-1 text-[14px] leading-[22px] text-[#a1a1aa]">

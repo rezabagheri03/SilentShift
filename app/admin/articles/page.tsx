@@ -139,9 +139,9 @@ export default async function AdminArticles({ searchParams }: { searchParams: Pr
           <div role="table" aria-label="فهرست مقالات" className="min-w-[1000px]">
             <div
               role="row"
-              className="flex h-[54px] items-center gap-3 border-b border-admin-line bg-admin-card px-3 text-[14px] leading-5 text-white"
+              className="flex h-[55px] items-center gap-3 border-b border-admin-line bg-admin-card px-3 text-[14px] leading-5 text-white"
             >
-              <div role="columnheader" className="flex-1 truncate pr-[88px] text-right">
+              <div role="columnheader" className="flex-1 truncate pr-[84px] text-right">
                 عنوان مقاله
               </div>
               <div role="columnheader" className="w-[144px] text-center">
@@ -163,7 +163,7 @@ export default async function AdminArticles({ searchParams }: { searchParams: Pr
                 <div
                   key={a.id}
                   role="row"
-                  className="flex h-[76px] items-center gap-3 border-b border-admin-line px-3 transition-colors last:border-b-0 hover:bg-[#121212]"
+                  className="flex h-[77px] items-center gap-3 border-b border-admin-line px-3 transition-colors last:border-b-0 hover:bg-[#121212]"
                 >
                   <div role="cell" className="flex min-w-0 flex-1 items-center gap-4">
                     <span className="relative h-[54px] w-[72px] shrink-0 overflow-hidden rounded-[8px] bg-admin-cardAlt">

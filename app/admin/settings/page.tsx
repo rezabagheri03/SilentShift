@@ -43,7 +43,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MAX_AVATAR_BYTES = 2 * 1024 * 1024;
 
 const fieldClass =
-  "h-[44px] w-full rounded-lg border border-[#424244] bg-[#1b1b1d] px-4 text-[14px] leading-5 text-white placeholder:text-[#a1a1aa] transition-colors focus:border-admin-gold focus:outline-none";
+  "h-[44px] w-full rounded-md border border-[#424244] bg-[#1b1b1d] px-4 text-[14px] leading-5 text-white placeholder:text-[#a1a1aa] transition-colors focus:border-admin-gold focus:outline-none";
 const labelClass = "block text-[14px] leading-5 text-white mb-[10px]";
 
 function SectionHeading({
@@ -98,7 +98,7 @@ function PasswordField({
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder}
-          className={`${fieldClass} pe-4 ps-11`}
+          className={`${fieldClass} pe-11`}
         />
         <button
           type="button"
@@ -130,9 +130,9 @@ function PreferenceRow({
   return (
     <div className="flex h-[58px] items-center gap-4 px-4">
       <span className="shrink-0 text-admin-gold">{icon}</span>
-      <div className="min-w-0 flex-1 text-right">
-        <p className="text-[14px] leading-5 text-white">{title}</p>
-        <p className="text-[12px] leading-4 text-[#a1a1aa]">{description}</p>
+      <div className="flex min-w-0 flex-1 flex-col gap-1 text-right">
+        <p className="text-[14px] leading-[22px] text-white">{title}</p>
+        <p className="text-[12px] leading-[20px] text-[#a1a1aa]">{description}</p>
       </div>
       <button
         type="button"
@@ -283,8 +283,8 @@ export default function AdminSettingsPage() {
   return (
     <form onSubmit={onSave} className="-mt-2 flex flex-col gap-4 text-white">
       <header className="flex h-[66px] flex-col items-start gap-1">
-        <div className="flex items-center gap-3">
-          <span className="text-admin-gold">
+        <div className="flex h-[42px] items-start gap-3">
+          <span className="self-center text-admin-gold">
             <SettingsGearIcon />
           </span>
           <h1 className="text-[30px] leading-[38px] font-semibold text-white">تنظیمات حساب</h1>
@@ -327,10 +327,10 @@ export default function AdminSettingsPage() {
               type="button"
               onClick={() => fileRef.current?.click()}
               disabled={uploading}
-              className="flex h-9 w-[172px] items-center justify-center gap-2 rounded-lg border border-[#424244] px-3 text-[14px] leading-5 text-white transition-colors hover:border-admin-gold"
+              className="flex h-9 w-[172px] items-center justify-center gap-2 rounded-md border border-[#424244] px-3 text-[14px] leading-5 text-white transition-colors hover:border-admin-gold"
             >
-              {uploading ? "در حال آپلود…" : "انتخاب تصویر"}
               <SettingsUploadIcon />
+              {uploading ? "در حال آپلود…" : "انتخاب تصویر"}
             </button>
             <p className="text-center text-[12px] leading-5 text-[#a1a1aa]">
               فرمت JPG یا PNG • حداکثر ۲ مگابایت
@@ -392,20 +392,20 @@ export default function AdminSettingsPage() {
                   onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
                   placeholder="name@example.com"
                   required
-                  className={`${fieldClass} pe-4 ps-11`}
+                  className={`${fieldClass} ps-11`}
                 />
-                <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#a1a1aa]">
+                <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[#a1a1aa]">
                   <SettingsMailIcon />
                 </span>
               </div>
             </div>
 
-            <div className="flex min-h-9 items-center justify-between gap-2 rounded-lg bg-[#222224] px-3 py-2">
-              <span className="text-[12px] leading-4 text-[#a1a1aa]">
-                ایمیل برای دریافت پیام‌ها و اطلاع‌رسانی‌های سیستم استفاده می‌شود.
-              </span>
+            <div className="flex min-h-9 items-center justify-start gap-2 rounded-md bg-[#222224] px-3 py-2">
               <span className="shrink-0 text-[#a1a1aa]">
                 <SettingsInfoIcon />
+              </span>
+              <span className="text-[12px] leading-4 text-[#a1a1aa]">
+                ایمیل برای دریافت پیام‌ها و اطلاع‌رسانی‌های سیستم استفاده می‌شود.
               </span>
             </div>
           </div>
@@ -457,7 +457,7 @@ export default function AdminSettingsPage() {
           description="برخی تنظیمات عمومی پنل مدیریت."
           icon={<SettingsSlidersIcon />}
         />
-        <div className="overflow-hidden rounded-lg border border-[#424244] bg-[#1b1b1d]">
+        <div className="overflow-hidden rounded-md border border-[#424244] bg-[#1b1b1d]">
           <PreferenceRow
             title="دریافت اعلان در پنل"
             description="نمایش اعلان برای پیام‌های جدید در نوار بالای پنل."
@@ -479,7 +479,7 @@ export default function AdminSettingsPage() {
           <button
             type="submit"
             disabled={!canSave}
-            className={`ms-auto flex h-11 w-[184px] items-center justify-center gap-2 rounded-lg text-[16px] leading-6 font-medium transition-colors ${
+            className={`ms-auto flex h-11 w-[184px] items-center justify-center gap-2 rounded-md text-[16px] leading-6 font-medium transition-colors ${
               canSave
                 ? "bg-admin-gold text-black hover:bg-admin-goldHover"
                 : "cursor-not-allowed bg-[#30291a] text-[#8f8263]"

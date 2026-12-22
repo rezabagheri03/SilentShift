@@ -76,7 +76,7 @@ function TrashIcon() {
 }
 
 const iconBtn =
-  "grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-[#262626] bg-[#171717] text-white transition-colors hover:bg-[#262626] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-admin-gold disabled:opacity-40";
+  "grid h-9 w-9 shrink-0 place-items-center rounded-[8px] border border-[#262626] bg-[#171717] text-white transition-colors hover:bg-[#262626] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-admin-gold disabled:opacity-40";
 
 export default function MessageDetailDrawer({
   message,
@@ -121,7 +121,7 @@ export default function MessageDetailDrawer({
         onClick={(e) => e.stopPropagation()}
         className="absolute left-0 top-[72px] flex h-[884px] max-h-[calc(100vh-72px)] w-full max-w-[460px] flex-col rounded-[12px] border border-[#383838] bg-[#171717] shadow-[0_16px_48px_rgba(0,0,0,0.6)] max-lg:top-0 max-lg:h-screen max-lg:max-h-screen"
       >
-        <header className="flex h-16 shrink-0 items-center gap-2 border-b border-[#262626] px-5">
+        <header className="flex h-[65px] shrink-0 items-center gap-2 border-b border-[#262626] px-5">
           <div className="flex items-center gap-2">
             <span className="text-admin-gold">
               <MailIcon size={26} />
@@ -159,7 +159,7 @@ export default function MessageDetailDrawer({
                   onClick={copyEmail}
                   aria-label="کپی کردن ایمیل"
                   title={copied ? "کپی شد" : "کپی ایمیل"}
-                  className="grid h-6 w-6 shrink-0 place-items-center rounded-lg border border-[#262626] bg-[#171717] text-[#a1a1aa] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-admin-gold"
+                  className="grid h-6 w-6 shrink-0 place-items-center rounded-[8px] border border-[#262626] bg-[#171717] text-[#a1a1aa] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-admin-gold"
                 >
                   <CopyIcon />
                 </button>
@@ -174,14 +174,14 @@ export default function MessageDetailDrawer({
                 {message.is_read ? <CheckIcon /> : <span className="h-[7px] w-[7px] rounded-full bg-admin-gold" aria-hidden />}
                 {message.is_read ? "خوانده‌شده" : "خوانده‌نشده"}
               </span>
-              <p className="text-[12px] leading-4 text-[#a1a1aa]">
+              <p className="w-full text-left text-[12px] leading-4 text-[#a1a1aa]">
                 تاریخ دریافت: {faDateNumeric(message.created_at)} — {faTime(message.created_at)}
               </p>
             </div>
           </div>
 
           <div className="flex flex-col gap-1 rounded-[10px] border border-[#776331] bg-[#201d17] p-4 text-right">
-            <span className="text-[14px] leading-5 text-[#a1a1aa]">موضوع</span>
+            <span className="text-[14px] leading-[22px] text-[#a1a1aa]">موضوع</span>
             <p className="text-[20px] leading-7 font-medium text-white break-words">{message.subject || "بدون موضوع"}</p>
           </div>
 
@@ -196,7 +196,7 @@ export default function MessageDetailDrawer({
             type="button"
             onClick={() => onToggleRead(message)}
             disabled={busy}
-            className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-admin-gold bg-[#302719] px-3 text-[14px] leading-5 text-white transition-colors hover:bg-[#3d3220] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-admin-gold disabled:opacity-40"
+            className="inline-flex h-11 items-center justify-center gap-2 rounded-[8px] border border-admin-gold bg-[#302719] px-3 text-[14px] leading-5 text-white transition-colors hover:bg-[#3d3220] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-admin-gold disabled:opacity-40"
           >
             <CheckIcon color="#c9a84c" size={18} />
             {message.is_read ? "علامت‌گذاری به عنوان خوانده‌نشده" : "علامت‌گذاری به عنوان خوانده‌شده"}
@@ -208,7 +208,7 @@ export default function MessageDetailDrawer({
             disabled={busy}
             aria-label="حذف پیام"
             title="حذف پیام"
-            className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-[#a34949] bg-[#171717] text-[#f0a5a5] transition-colors hover:bg-[#2b1b1b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-admin-gold disabled:opacity-40"
+            className="grid h-9 w-9 shrink-0 place-items-center rounded-[8px] border border-[#a34949] bg-[#171717] text-[#f0a5a5] transition-colors hover:bg-[#2b1b1b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-admin-gold disabled:opacity-40"
           >
             <TrashIcon />
           </button>

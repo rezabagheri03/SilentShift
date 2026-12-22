@@ -153,7 +153,7 @@ export default async function AdminPodcasts({ searchParams }: { searchParams: Pr
   }).filter((p) => p <= total_pages);
 
   const ghostBtn =
-    "grid h-[40px] w-[38px] place-items-center rounded-[8px] border border-admin-line bg-admin-card text-white hover:border-admin-gold/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-admin-gold transition-colors";
+    "grid h-[40px] w-[38px] place-items-center rounded-[8px] border border-admin-line bg-admin-card hover:border-admin-gold/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-admin-gold transition-colors";
 
   return (
     <div className="space-y-6">
@@ -245,7 +245,7 @@ export default async function AdminPodcasts({ searchParams }: { searchParams: Pr
                         ) : null}
                         <span
                           aria-hidden="true"
-                          className="absolute bottom-[4px] left-[4px] grid h-[27px] w-[27px] place-items-center rounded-full border border-admin-gold bg-[#242018]"
+                          className="absolute bottom-[4px] right-[4px] grid h-[27px] w-[27px] place-items-center rounded-full border border-admin-gold bg-[#242018]"
                         >
                           <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
                             <path d="M5.25 2.92 11.67 7.08 5.25 11.25V2.92Z" stroke="#c9a84c" strokeWidth="1.05" strokeLinejoin="round" />
@@ -331,7 +331,7 @@ export default async function AdminPodcasts({ searchParams }: { searchParams: Pr
                 key={p}
                 href={pageLink(p)}
                 aria-current={p === page ? "page" : undefined}
-                className={`${ghostBtn} ${p === page ? "border-admin-gold bg-admin-gold text-black" : ""}`}
+                className={`${ghostBtn} ${p === page ? "border-admin-gold bg-admin-gold text-black" : "text-white"}`}
               >
                 {faNum(p)}
               </Link>

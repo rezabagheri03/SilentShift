@@ -70,9 +70,9 @@ function RefreshIcon() {
 function DotsIcon() {
   return (
     <svg width={20} height={20} viewBox="0 0 20 20" fill="currentColor" aria-hidden>
-      <circle cx="10" cy="4.5" r="1.1" />
-      <circle cx="10" cy="10" r="1.1" />
-      <circle cx="10" cy="15.5" r="1.1" />
+      <circle cx="10" cy="4.16" r="1.58" />
+      <circle cx="10" cy="10" r="1.58" />
+      <circle cx="10" cy="15.83" r="1.58" />
     </svg>
   );
 }
@@ -123,8 +123,8 @@ function faDayTime(iso: string): string {
   return faDateNumeric(iso);
 }
 
-const control = "flex h-11 items-center gap-2 rounded-lg border border-[#262626] bg-[#171717] text-white transition-colors hover:border-[#52525b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-admin-gold";
-const iconControl = "grid h-11 w-[42px] shrink-0 place-items-center rounded-lg border border-[#262626] bg-[#171717] text-white transition-colors hover:bg-[#262626] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-admin-gold";
+const control = "flex h-11 items-center gap-2 rounded-[8px] border border-[#262626] bg-[#171717] text-white transition-colors hover:border-[#52525b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-admin-gold";
+const iconControl = "grid h-11 w-[42px] shrink-0 place-items-center rounded-[8px] border border-[#262626] bg-[#171717] text-white transition-colors hover:bg-[#262626] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-admin-gold";
 const gridCols = "grid grid-cols-[144px_184px_126px_minmax(0,1fr)_118px_108px_90px] gap-2";
 
 export default function AdminMessages() {
@@ -356,7 +356,7 @@ export default function AdminMessages() {
           />
         </label>
 
-        <label className={`${control} relative w-[172px] cursor-pointer justify-between px-3`}>
+        <label className={`${control} relative w-[172px] cursor-pointer justify-end px-3`}>
           <span className="text-white"><CalendarIcon /></span>
           <span className="text-[14px] leading-5 text-[#a1a1aa]">
             {range === "all" ? "بازه زمانی" : range === "today" ? "امروز" : range === "7" ? "۷ روز اخیر" : "۳۰ روز اخیر"}
@@ -456,7 +456,7 @@ export default function AdminMessages() {
               <p className="py-12 text-center text-[14px] text-[#a1a1aa]">پیامی یافت نشد.</p>
             ) : (
               visible.map((m) => (
-                <div key={m.id} className={`${gridCols} h-[62px] items-center border-t border-[#262626] px-3`}>
+                <div key={m.id} className={`${gridCols} h-[63px] items-center border-t border-[#262626] px-3`}>
                   <div className="flex min-w-0 items-center gap-2">
                     {!m.is_read ? <span className="h-[7px] w-[7px] shrink-0 rounded-full bg-admin-gold" aria-label="خوانده‌نشده" /> : <span className="h-[7px] w-[7px] shrink-0" aria-hidden />}
                     <span className="grid h-[34px] w-[34px] shrink-0 place-items-center rounded-full bg-[#292929] text-white" aria-hidden>
@@ -464,9 +464,9 @@ export default function AdminMessages() {
                     </span>
                     <span className="min-w-0 flex-1 truncate text-right text-[14px] leading-5 text-white">{m.name}</span>
                   </div>
-                  <span dir="ltr" className="truncate text-center text-[12px] leading-4 text-[#a1a1aa]">{m.email}</span>
+                  <span dir="ltr" className="truncate text-left text-[12px] leading-4 text-[#a1a1aa]">{m.email}</span>
                   <span className="truncate text-right text-[14px] leading-5 text-white">{m.subject || "—"}</span>
-                  <span className="line-clamp-2 text-right text-[12px] leading-4 text-[#a1a1aa]">{m.message}</span>
+                  <span className="line-clamp-2 px-1.5 text-right text-[12px] leading-4 text-[#a1a1aa]">{m.message}</span>
                   <span className="text-center text-[12px] leading-4 text-white">{faDayTime(m.created_at)}</span>
                   <span className="flex justify-center">{statusPill(m)}</span>
                   <span className="flex justify-center">
@@ -474,7 +474,7 @@ export default function AdminMessages() {
                       type="button"
                       onClick={() => openMessage(m)}
                       aria-label={`مشاهده پیام ${m.name}`}
-                      className="inline-flex h-[34px] w-[86px] items-center justify-center gap-1 rounded-lg border border-[#8e7437] bg-[#302719] px-2 text-[12px] leading-4 text-white transition-colors hover:bg-[#3d3220] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-admin-gold"
+                      className="inline-flex h-[34px] w-[86px] items-center justify-center gap-1 rounded-[8px] border border-[#8e7437] bg-[#302719] px-2 text-[12px] leading-4 text-white transition-colors hover:bg-[#3d3220] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-admin-gold"
                     >
                       مشاهده
                       <span className="text-admin-gold"><ChevronIcon dir="left" /></span>
@@ -525,14 +525,14 @@ export default function AdminMessages() {
           )}
         </div>
 
-        <footer className="flex min-h-[64px] flex-wrap items-center gap-2 border-t border-[#262626] px-3 py-2">
+        <footer className="flex min-h-[65px] flex-wrap items-center gap-2 border-t border-[#262626] px-3 py-2">
           <nav aria-label="صفحه‌بندی" className="flex items-center gap-1">
             <button
               type="button"
               onClick={() => setPage((p) => Math.max(1, p - 1))}
               disabled={currentPage <= 1}
               aria-label="صفحه قبلی"
-              className="grid h-9 w-8 place-items-center rounded-lg border border-[#262626] bg-[#171717] text-white transition-colors hover:bg-[#262626] disabled:opacity-40"
+              className="grid h-9 w-8 place-items-center rounded-[8px] border border-[#262626] bg-[#171717] text-white transition-colors hover:bg-[#262626] disabled:opacity-40"
             >
               <ChevronIcon dir="right" />
             </button>
@@ -545,7 +545,7 @@ export default function AdminMessages() {
                   onClick={() => setPage(n)}
                   aria-current={n === currentPage ? "page" : undefined}
                   aria-label={`صفحه ${faNum(n)}`}
-                  className={`grid h-9 w-8 place-items-center rounded-lg border text-[12px] leading-4 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-admin-gold ${
+                  className={`grid h-9 w-8 place-items-center rounded-[8px] border text-[12px] leading-4 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-admin-gold ${
                     n === currentPage ? "border-admin-gold bg-admin-gold text-black" : "border-[#262626] bg-[#171717] text-white hover:bg-[#262626]"
                   }`}
                 >
@@ -557,7 +557,7 @@ export default function AdminMessages() {
               onClick={() => setPage((p) => Math.min(pageCount, p + 1))}
               disabled={currentPage >= pageCount}
               aria-label="صفحه بعدی"
-              className="grid h-9 w-8 place-items-center rounded-lg border border-[#262626] bg-[#171717] text-white transition-colors hover:bg-[#262626] disabled:opacity-40"
+              className="grid h-9 w-8 place-items-center rounded-[8px] border border-[#262626] bg-[#171717] text-white transition-colors hover:bg-[#262626] disabled:opacity-40"
             >
               <ChevronIcon dir="left" />
             </button>

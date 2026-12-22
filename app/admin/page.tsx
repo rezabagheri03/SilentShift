@@ -151,7 +151,7 @@ export default async function AdminDashboard() {
         </Link>
         <Link
           href="/admin/podcasts"
-          className="flex h-[52px] items-center justify-center gap-2 rounded-[10px] border border-admin-gold text-[16px] leading-6 font-medium text-admin-gold transition-colors hover:bg-admin-goldSoft"
+          className="flex h-[52px] items-center justify-center gap-2 rounded-[10px] border border-admin-gold bg-[#0a0a0a] text-[16px] leading-6 font-medium text-admin-gold transition-colors hover:bg-admin-goldSoft"
         >
           <PlusIcon size={24} />
           ایجاد پادکست
@@ -178,7 +178,7 @@ export default async function AdminDashboard() {
           ) : (
             <ul className="mt-2 flex flex-col gap-2">
               {messages.map((m) => (
-                <li key={m.id} className="flex h-[72px] items-center gap-2 border-b border-admin-line">
+                <li key={m.id} className="flex h-[73px] items-center gap-2 border-b border-admin-line">
                   {!m.is_read && (
                     <span className="h-2 w-2 shrink-0 rounded-full bg-admin-gold" aria-hidden />
                   )}
@@ -206,7 +206,7 @@ export default async function AdminDashboard() {
 
           <Link
             href="/admin/messages"
-            className="mt-auto flex h-8 shrink-0 items-center gap-2 text-[14px] leading-5 text-admin-gold transition-colors hover:text-admin-goldHover"
+            className="mt-auto flex h-8 shrink-0 items-center gap-2 pt-2 text-[14px] leading-5 text-admin-gold transition-colors hover:text-admin-goldHover"
           >
             مشاهده همه پیام‌ها
             <ArrowLeftIcon size={24} />
@@ -258,12 +258,12 @@ export default async function AdminDashboard() {
                 return (
                   <li
                     key={`${a.kind}-${a.id}`}
-                    className="flex h-[60px] shrink-0 items-center gap-3 border-b border-admin-line"
+                    className="flex h-[61px] shrink-0 items-center gap-3 border-b border-admin-line"
                   >
-                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[#242424] text-admin-gold">
+                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-[8px] bg-[#242424] text-admin-gold">
                       {icon}
                     </span>
-                    <Link href={href} className="min-w-0 flex-1 text-right">
+                    <Link href={href} className="flex min-w-0 flex-1 flex-col gap-1 text-right">
                       <p className="truncate text-[16px] leading-6 font-medium text-white">
                         {label} {verb}
                       </p>

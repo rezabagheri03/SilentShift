@@ -217,7 +217,7 @@ function Notifications({ onUnread }: { onUnread?: (n: number) => void }) {
               type="button"
               onClick={() => setOpen(false)}
               aria-label="بستن"
-              className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-admin-line bg-admin-card text-text-secondary transition-colors hover:text-white"
+              className="grid h-8 w-8 shrink-0 place-items-center rounded-[8px] border border-admin-line bg-admin-card text-text-secondary transition-colors hover:text-white"
             >
               <XIcon size={18} />
             </button>
@@ -242,16 +242,17 @@ function Notifications({ onUnread }: { onUnread?: (n: number) => void }) {
                   key={m.id}
                   href="/admin/messages"
                   onClick={() => setOpen(false)}
-                  className="flex h-[109px] items-start gap-2 border-b border-admin-line p-3 transition-colors last:border-b-0 hover:bg-[#1f1f1f]"
+                  dir="ltr"
+                  className="flex h-[109px] items-start gap-2 border-b border-admin-line px-2 py-3 transition-colors last:border-b-0 hover:bg-[#1f1f1f]"
                 >
                   {m.is_read ? (
-                    <span className="h-2 w-2 shrink-0" aria-hidden />
+                    <span className="mt-[7px] h-2 w-2 shrink-0" aria-hidden />
                   ) : (
                     <span className="mt-[7px] h-2 w-2 shrink-0 rounded-full bg-admin-gold" aria-hidden />
                   )}
-                  <div className="flex min-w-0 flex-1 flex-col gap-1 text-right">
+                  <div className="flex min-w-0 flex-1 flex-col gap-1 px-1 text-right">
                     <p className="text-[14px] leading-5 text-white">{m.name}</p>
-                    <p className="line-clamp-2 text-[14px] leading-5 text-text-secondary">
+                    <p className="line-clamp-2 min-h-10 text-[14px] leading-5 text-text-secondary">
                       {m.subject || m.message}
                     </p>
                     <p className="text-[12px] leading-4 text-text-secondary">
@@ -271,7 +272,7 @@ function Notifications({ onUnread }: { onUnread?: (n: number) => void }) {
           <Link
             href="/admin/messages"
             onClick={() => setOpen(false)}
-            className="flex h-11 items-center justify-center gap-2 rounded-lg text-[14px] leading-5 text-admin-gold transition-colors hover:bg-admin-goldSoft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-admin-gold"
+            className="flex h-11 items-center justify-center gap-2 rounded-[8px] text-[14px] leading-5 text-admin-gold transition-colors hover:bg-admin-goldSoft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-admin-gold"
           >
             مشاهده همه پیام‌ها
             <ArrowLeftIcon size={20} />
@@ -311,7 +312,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         key={item.href}
         href={item.href}
         aria-current={active ? "page" : undefined}
-        className={`flex h-[46px] items-center gap-3 rounded-lg px-3 text-[16px] leading-6 font-medium transition-colors ${
+        className={`flex h-[46px] items-center gap-3 rounded-[8px] px-3 text-[16px] leading-6 font-medium transition-colors ${
           sub ? "ms-3" : ""
         } ${active ? "bg-[#3a301b] text-admin-gold" : "text-white hover:bg-admin-cardAlt"}`}
       >
@@ -330,7 +331,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
     <div className="flex h-full w-full flex-col gap-6 px-4 pt-4 pb-4">
       <Link
         href="/admin"
-        className="flex h-[74px] shrink-0 flex-col items-start justify-center gap-1 text-right"
+        className="flex h-[74px] shrink-0 flex-col items-start justify-start gap-1 pt-2 pb-3 text-right"
       >
         <span className="text-[20px] leading-7 font-medium text-admin-gold">SILENT SHIFT</span>
         <span className="text-[14px] leading-5 text-text-secondary">پنل مدیریت</span>
@@ -343,7 +344,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
           type="button"
           onClick={() => setContentOpen((o) => !o)}
           aria-expanded={contentOpen}
-          className="flex h-[46px] items-center gap-3 rounded-lg px-3 text-[16px] leading-6 font-medium text-white transition-colors hover:bg-admin-cardAlt"
+          className="flex h-[46px] items-center gap-3 rounded-[8px] px-3 text-[16px] leading-6 font-medium text-white transition-colors hover:bg-admin-cardAlt"
         >
           <span className="shrink-0 text-admin-gold">
             <FolderIcon size={24} />
@@ -368,7 +369,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         <Link
           href="/admin/settings"
           aria-current={pathname === "/admin/settings" ? "page" : undefined}
-          className={`flex h-[46px] items-center gap-3 rounded-lg px-3 text-[16px] leading-6 font-medium transition-colors ${
+          className={`flex h-[46px] items-center gap-3 rounded-[8px] px-3 text-[16px] leading-6 font-medium transition-colors ${
             pathname === "/admin/settings"
               ? "bg-[#3a301b] text-admin-gold"
               : "text-white hover:bg-admin-cardAlt"
@@ -383,7 +384,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
           href="/"
           target="_blank"
           rel="noopener noreferrer"
-          className="flex h-[46px] items-center gap-3 rounded-lg px-3 text-[16px] leading-6 font-medium text-white transition-colors hover:bg-admin-cardAlt"
+          className="flex h-[46px] items-center gap-3 rounded-[8px] px-3 text-[16px] leading-6 font-medium text-white transition-colors hover:bg-admin-cardAlt"
         >
           <span className="shrink-0 text-admin-gold">
             <ExternalLinkIcon size={24} />
@@ -394,15 +395,15 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
 
       <div className="h-px bg-admin-line" />
 
-      <div className="flex h-[61px] shrink-0 items-center gap-3">
+      <div className="flex h-[61px] shrink-0 items-center gap-3 pt-1 pb-2">
         <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#272727] text-admin-gold">
           <UserIcon size={24} />
         </span>
-        <div className="min-w-0 flex-1 text-right">
-          <p className="truncate text-[16px] leading-6 font-medium text-white">
+        <div className="flex min-w-0 flex-1 flex-col gap-1 text-right">
+          <p className="h-[25px] truncate text-[16px] leading-6 font-medium text-white">
             {username ?? "مدیر سایت"}
           </p>
-          <p className="text-[12px] leading-4 text-text-secondary">مدیر سایت</p>
+          <p className="h-5 text-[12px] leading-4 text-text-secondary">مدیر سایت</p>
         </div>
         <LogoutButton
           className="grid h-6 w-6 shrink-0 place-items-center rounded-md text-admin-gold transition-colors hover:text-white"

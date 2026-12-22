@@ -26,13 +26,13 @@ const field =
 const labelRow = "mb-2 flex items-center gap-1 text-[14px] leading-6 text-white";
 const card = "rounded-[12px] border border-admin-line bg-admin-card";
 const btnSecondary =
-  "inline-flex items-center justify-center gap-2 h-12 px-6 rounded-[10px] border border-[#525252] bg-admin-card text-[16px] leading-6 font-medium text-white hover:border-admin-gold hover:text-admin-gold transition-colors";
+  "inline-flex items-center justify-center gap-2 h-12 rounded-[10px] border border-[#525252] bg-admin-card text-[16px] leading-6 font-medium text-white hover:border-admin-gold hover:text-admin-gold transition-colors";
 const panelHeading = "flex h-7 items-center gap-2 text-[16px] leading-6 font-medium text-white";
 const divider = "h-px border-0 bg-admin-line";
 
 // Native date/time picker glyph is stretched over the field: one click opens the picker.
 const nativeIndicator =
-  "[&::-webkit-calendar-picker-indicator]:absolute [&::-webkit-calendar-picker-indicator]:inset-0 [&::-webkit-calendar-picker-indicator]:h-full [&::-webkit-calendar-picker-indicator]:w-full [&::-webkit-calendar-picker-indicator]:cursor-pointer [&::-webkit-calendar-picker-indicator]:opacity-0";
+  "[&::-webkit-calendar-picker-indicator]:absolute [&::-webkit-calendar-picker-indicator]:inset-0 [&::-webkit-calendar-picker-indicator]:h-full [&::-webkit-calendar-picker-indicator]:w-full [&::-webkit-calendar-picker-indicator]:cursor-pointer [&::-webkit-calendar-picker-indicator]:opacity-0 [&::-webkit-datetime-edit]:text-transparent focus:[&::-webkit-datetime-edit]:text-white";
 
 const STATUS_LABEL: Record<ArticleStatus, string> = {
   published: "منتشرشده",
@@ -176,7 +176,7 @@ export function ArticleEditor({ initial }: { initial?: FullArticle }) {
     category_id: initial?.category_id ?? null,
     tag_ids: (initial?.tags ?? []).map((t) => t.id),
   });
-  const [status, setStatus] = useState<ArticleStatus>((initial?.status as ArticleStatus) ?? "draft");
+  const [status, setStatus] = useState<ArticleStatus>((initial?.status as ArticleStatus) ?? "published");
   const [date, setDate] = useState(() => {
     if (initial?.published_at) return isoToDateInput(initial.published_at);
     const now = new Date();
@@ -314,15 +314,17 @@ export function ArticleEditor({ initial }: { initial?: FullArticle }) {
   // Native date/time inputs follow the browser locale (Gregorian, 12h), so the design's
   // Persian value is painted over them while the field is not focused.
   const faDateText = date
-    ? new Intl.DateTimeFormat("fa-IR", { year: "numeric", month: "2-digit", day: "2-digit" }).format(
-        new Date(`${date}T00:00:00`)
-      )
+    ? new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+      }).format(new Date(`${date}T00:00:00`))
     : "";
   const faTimeText = time
     ? new Date(`2000-01-01T${time}:00`).toLocaleTimeString("fa-IR", {
         hour: "2-digit",
         minute: "2-digit",
-        hour12: false,
+        hourCycle: "h23",
       })
     : "";
 
@@ -347,7 +349,7 @@ export function ArticleEditor({ initial }: { initial?: FullArticle }) {
       {/* Page heading and actions */}
       <header className="flex flex-col gap-4 lg:min-h-16 lg:flex-row lg:items-center lg:justify-between">
         <div className="text-right">
-          <h1 className="flex items-center gap-2 text-[30px] leading-[38px] font-normal text-white">
+          <h1 className="flex items-center gap-2 text-[30px] leading-[38px] font-semibold text-white">
             {isEdit ? <PencilIcon size={24} className="text-admin-gold" /> : <FileIcon size={24} className="text-admin-gold" />}
             {isEdit ? "ویرایش مقاله" : "ایجاد مقاله"}
           </h1>
@@ -361,7 +363,7 @@ export function ArticleEditor({ initial }: { initial?: FullArticle }) {
         </div>
 
         <div className="flex flex-wrap items-center gap-4">
-          <Link href="/admin/articles" className={btnSecondary}>
+          <Link href="/admin/articles" className={`${btnSecondary} w-[114px]`}>
             <CrossIcon />
             انصراف
           </Link>
@@ -371,13 +373,18 @@ export function ArticleEditor({ initial }: { initial?: FullArticle }) {
               href={`/articles/${initial!.slug}`}
               target="_blank"
               rel="noopener noreferrer"
-              className={btnSecondary}
+              className={`${btnSecondary} w-[222px]`}
             >
               <ExternalLinkIcon size={20} />
               مشاهده در وب‌سایت
             </Link>
           ) : status !== "draft" ? (
-            <button type="button" onClick={() => save("draft")} disabled={saving} className={`${btnSecondary} disabled:opacity-60`}>
+            <button
+              type="button"
+              onClick={() => save("draft")}
+              disabled={saving}
+              className={`${btnSecondary} w-[190px] disabled:opacity-60`}
+            >
               <SaveIcon />
               ذخیره پیش‌نویس
             </button>
@@ -385,8 +392,8 @@ export function ArticleEditor({ initial }: { initial?: FullArticle }) {
 
           <button
             type="submit"
-            disabled={saving}
-            className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-[10px] border border-transparent bg-admin-gold text-[16px] leading-6 font-medium text-black hover:bg-admin-goldHover disabled:bg-[#303030] disabled:border-[#414141] disabled:text-text-secondary transition-colors"
+            disabled={saving || !form.title.trim() || form.body.trim().length < 10}
+            className={`inline-flex items-center justify-center gap-2 h-12 rounded-[10px] border border-transparent bg-admin-gold text-[16px] leading-6 font-medium text-black hover:bg-admin-goldHover disabled:bg-[#303030] disabled:border-[#414141] disabled:text-text-secondary transition-colors ${isEdit ? "w-[190px]" : "w-[174px]"}`}
           >
             {status === "published" && isEdit ? <SaveIcon /> : <SendIcon size={20} />}
             {saving ? "در حال ذخیره…" : primaryLabel}
@@ -464,6 +471,16 @@ export function ArticleEditor({ initial }: { initial?: FullArticle }) {
                         <TrashIcon size={18} />
                       </button>
                     </div>
+                    <button
+                      type="button"
+                      onClick={() => window.open(form.cover_url, "_blank", "noopener,noreferrer")}
+                      aria-label="نمایش کامل تصویر"
+                      className="absolute bottom-2.5 left-2.5 w-8 h-8 grid place-items-center rounded-[8px] bg-[#303030] text-white hover:text-admin-gold transition-colors"
+                    >
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                        <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
+                      </svg>
+                    </button>
                   </>
                 ) : (
                   <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 rounded-[10px] border border-[#414141] bg-[#242424] text-center">
@@ -584,7 +601,7 @@ export function ArticleEditor({ initial }: { initial?: FullArticle }) {
                   dateDisabled ? "text-text-secondary" : "text-white"
                 }`}
               >
-                {faDateText}
+                {publishedOnSite || status === "scheduled" ? faDateText : "انتخاب تاریخ انتشار"}
               </span>
             )}
             <CalendarIcon
@@ -612,7 +629,7 @@ export function ArticleEditor({ initial }: { initial?: FullArticle }) {
                   dateDisabled ? "text-text-secondary" : "text-white"
                 }`}
               >
-                {faTimeText}
+                {publishedOnSite || status === "scheduled" ? faTimeText : "انتخاب ساعت انتشار"}
               </span>
             )}
             <ClockIcon size={20} className="absolute right-3 top-1/2 -translate-y-1/2 text-admin-gold pointer-events-none" />
