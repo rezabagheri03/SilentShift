@@ -9,7 +9,9 @@ Please confirm which is intended:
 1. **They were deliberately cut from the admin product** → we will remove their sidebar links (routes/APIs can stay for internal use), or
 2. **The handoff is scoped and their designs are coming later** → please add frames for the four screens (plus Subscribers / Backup if still in scope) so the final implementation is an exact copy of the design.
 
-Until you answer, we **kept all four links visible** in the sidebar so no working admin page becomes unreachable. That is the only intentional sidebar deviation from the frame.
+Until you answer, we **kept all four links visible** in the sidebar so no working admin page becomes unreachable. That was the only intentional sidebar deviation from the frame.
+
+**Update (2026-12-22):** at the product owner's request, the four screens were merged into a single new sidebar item **«تنظیمات سایت»** below «پیام‌های تماس» (with a sliders icon), with all four redesigned in the new design system as sub-tabs. The old four URLs now redirect to `/admin/site-settings?tab=...`.
 
 ---
 

@@ -16,6 +16,7 @@ import {
   HeadphonesIcon,
   LogoutIcon,
   MailIcon,
+  SlidersIcon,
   UserIcon,
 } from "@/components/admin/icons";
 
@@ -24,10 +25,6 @@ type NavItem = { href: string; label: string; icon: React.ReactNode; badge?: num
 const CONTENT_LINKS: NavItem[] = [
   { href: "/admin/articles", label: "مقالات", icon: <FileIcon size={24} /> },
   { href: "/admin/podcasts", label: "پادکست‌ها", icon: <HeadphonesIcon size={24} /> },
-  { href: "/admin/categories", label: "دسته‌ها", icon: <FolderIcon size={24} /> },
-  { href: "/admin/tags", label: "تگ‌ها", icon: <FileIcon size={24} /> },
-  { href: "/admin/faqs", label: "پرسش‌های متداول", icon: <FileIcon size={24} /> },
-  { href: "/admin/content", label: "محتوای صفحات", icon: <FileIcon size={24} /> },
 ];
 
 const TITLES: Record<string, string> = {
@@ -36,11 +33,8 @@ const TITLES: Record<string, string> = {
   "/admin/articles/new": "ایجاد مقاله",
   "/admin/podcasts": "پادکست‌ها",
   "/admin/podcasts/new": "ایجاد پادکست",
-  "/admin/categories": "دسته‌ها",
-  "/admin/tags": "تگ‌ها",
-  "/admin/faqs": "پرسش‌های متداول",
   "/admin/messages": "پیام‌های تماس",
-  "/admin/content": "محتوای صفحات",
+  "/admin/site-settings": "تنظیمات سایت",
   "/admin/settings": "تنظیمات حساب",
 };
 
@@ -359,6 +353,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         {contentOpen && <div className="flex flex-col gap-1">{CONTENT_LINKS.map((l) => navItem(l, true))}</div>}
 
         {navItem({ href: "/admin/messages", label: "پیام‌های تماس", icon: <MailIcon size={24} />, badge: unread })}
+        {navItem({ href: "/admin/site-settings", label: "تنظیمات سایت", icon: <SlidersIcon size={24} /> })}
       </nav>
 
       <div className="flex-1" />

@@ -206,6 +206,16 @@ export function EyeIcon({ size = 24, ...p }: Props) {
   );
 }
 
+export function SlidersIcon({ size = 24, ...p }: Props) {
+  return (
+    <svg {...base(size)} {...p}>
+      <path d="M4 7h16M4 17h16" />
+      <circle cx="9" cy="7" r="2.5" fill="currentColor" stroke="none" />
+      <circle cx="15" cy="17" r="2.5" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
 export function HomeIcon({ size = 24, ...p }: Props) {
   return (
     <svg {...base(size)} {...p}>
