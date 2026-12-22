@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { ok, fail } from "@/lib/http";
 import { isAdmin } from "@/lib/auth";
-import { createPodcast, listPodcasts } from "@/lib/repos/podcasts";
+import { countPodcastsByStatus, createPodcast, listPodcasts } from "@/lib/repos/podcasts";
 import { setPodcastTags } from "@/lib/repos/tags";
 import { setChapters } from "@/lib/repos/chapters";
 import { slugify } from "@/lib/utils";
@@ -27,12 +27,30 @@ const Body = z.object({
   transcript: z.string().optional(),
   tag_ids: z.array(z.number().int()).optional(),
   chapters: z.array(z.object({ title: z.string().min(1), start_seconds: z.number().int().min(0) })).optional(),
+  status: z.enum(["published", "draft", "scheduled"]).optional(),
+  published_at: z.string().optional(),
 });
 
-export async function GET() {
+export async function GET(req: Request) {
   const session = await isAdmin();
   if (!session) return fail("Unauthorized", 401);
-  return ok(listPodcasts({ limit: 500 }));
+  const url = new URL(req.url);
+  const status = url.searchParams.get("status") ?? undefined;
+  const q = url.searchParams.get("q") ?? undefined;
+  const category = url.searchParams.get("category") ?? undefined;
+  const season = url.searchParams.get("season") ?? undefined;
+  const page = Number(url.searchParams.get("page") ?? 1) || 1;
+  const limit = Number(url.searchParams.get("limit") ?? 10) || 10;
+  const list = listPodcasts({
+    limit,
+    page,
+    status: status && status !== "all" ? status : undefined,
+    q,
+    category,
+    season,
+    includeUnpublished: true,
+  });
+  return ok({ ...list, counts: countPodcastsByStatus() });
 }
 
 export async function POST(req: Request) {

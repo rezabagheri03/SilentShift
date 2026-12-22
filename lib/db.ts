@@ -244,6 +244,24 @@ const MIGRATIONS: { id: string; sql: string }[] = [
       ALTER TABLE admins ADD COLUMN last_login_at TEXT;
     `,
   },
+  {
+    id: "014_podcast_status",
+    sql: `
+      ALTER TABLE podcasts ADD COLUMN status TEXT NOT NULL DEFAULT 'published';
+      CREATE INDEX IF NOT EXISTS idx_podcasts_status ON podcasts(status);
+    `,
+  },
+  {
+    id: "015_admin_profile",
+    sql: `
+      ALTER TABLE admins ADD COLUMN first_name TEXT;
+      ALTER TABLE admins ADD COLUMN last_name TEXT;
+      ALTER TABLE admins ADD COLUMN email TEXT;
+      ALTER TABLE admins ADD COLUMN avatar_url TEXT;
+      ALTER TABLE admins ADD COLUMN notify_panel INTEGER NOT NULL DEFAULT 1;
+      ALTER TABLE admins ADD COLUMN notify_newsletter INTEGER NOT NULL DEFAULT 1;
+    `,
+  },
 ];
 
 function migrate(d: Database.Database) {

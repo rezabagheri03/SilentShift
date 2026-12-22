@@ -25,6 +25,8 @@ const PatchBody = z.object({
   apple_url: z.string().nullable().optional(),
   castbox_url: z.string().nullable().optional(),
   transcript: z.string().nullable().optional(),
+  status: z.enum(["published", "draft", "scheduled"]).optional(),
+  published_at: z.string().nullable().optional(),
   tag_ids: z.array(z.number().int()).optional(),
   chapters: z
     .array(z.object({ title: z.string().min(1), start_seconds: z.number().int().min(0) }))
@@ -68,6 +70,7 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
 
   const { tag_ids, chapters, slug, title, ...rest } = parsed.data;
   const patch: Record<string, unknown> = { ...rest };
+  if (patch.published_at === null) delete patch.published_at;
   if (title !== undefined) patch.title = title;
   if (slug !== undefined) patch.slug = slug.trim() ? slugify(slug) : slugify(title ?? "");
 

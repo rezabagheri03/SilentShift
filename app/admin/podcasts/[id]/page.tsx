@@ -5,7 +5,6 @@ import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { apiGet } from "@/lib/api-client";
 import type { Podcast } from "@/lib/types";
-import { AdminCard } from "@/components/admin/AdminForm";
 import { PodcastForm } from "@/components/admin/PodcastForm";
 import { LoadingBlock } from "@/components/ui/EmptyState";
 
@@ -41,23 +40,5 @@ export default function EditPodcastPage() {
 
   if (!data) return <LoadingBlock />;
 
-  return (
-    <div className="max-w-6xl mx-auto">
-      <div className="flex items-center justify-between mb-6">
-        <div>
-          <Link
-            href="/admin/podcasts"
-            className="text-d-body-sm text-text-tertiary hover:text-brand transition-colors"
-          >
-            ← بازگشت به لیست
-          </Link>
-          <h1 className="text-d-h3 text-text-primary mt-2">ویرایش پادکست</h1>
-        </div>
-      </div>
-
-      <AdminCard>
-        <PodcastForm initial={data} onSaved={() => router.refresh()} />
-      </AdminCard>
-    </div>
-  );
+  return <PodcastForm initial={data} onSaved={() => router.refresh()} />;
 }

@@ -51,8 +51,10 @@ export default async function AdminDashboard() {
     .get() as { articles: number; podcasts: number; messages: number };
 
   const admin = db
-    .prepare("SELECT username, last_login_at FROM admins WHERE id = ?")
-    .get(session?.uid ?? 0) as { username: string; last_login_at: string | null } | undefined;
+    .prepare("SELECT username, first_name, last_login_at FROM admins WHERE id = ?")
+    .get(session?.uid ?? 0) as
+    | { username: string; first_name: string | null; last_login_at: string | null }
+    | undefined;
 
   const messages = db
     .prepare(
@@ -101,7 +103,7 @@ export default async function AdminDashboard() {
       {/* Welcome */}
       <section className="flex flex-col gap-2">
         <h1 className="h-[42px] text-[30px] leading-[38px] font-semibold text-white">
-          سلام {admin?.username ?? "مدیر"}، خوش آمدی.
+          سلام {admin?.first_name ?? admin?.username ?? "مدیر"}، خوش آمدی.
         </h1>
         <p className="h-[25px] text-[16px] leading-6 font-medium text-text-secondary">
           نمای کلی وضعیت وب‌سایت

@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import LogoutButton from "@/components/admin/LogoutButton";
-import { BackupButton } from "@/components/admin/BackupButton";
 import { ChevronDownIcon } from "@/components/ui/Icons";
 import {
   ArrowLeftIcon,
@@ -12,6 +11,7 @@ import {
   DotsIcon,
   FileIcon,
   FolderIcon,
+  GearIcon,
   GridIcon,
   HeadphonesIcon,
   LogoutIcon,
@@ -41,6 +41,7 @@ const TITLES: Record<string, string> = {
   "/admin/faqs": "پرسش‌های متداول",
   "/admin/messages": "پیام‌های تماس",
   "/admin/content": "محتوای صفحات",
+  "/admin/settings": "تنظیمات حساب",
 };
 
 function crumbFor(pathname: string): string[] {
@@ -291,7 +292,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     fetch("/api/auth/me")
       .then((r) => r.json())
-      .then((j) => setUsername(j?.data?.username ?? null))
+      .then((j) => setUsername(j?.data?.displayName ?? j?.data?.username ?? null))
       .catch(() => {});
   }, []);
 
@@ -364,7 +365,20 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
       <div className="h-px bg-admin-line" />
 
       <div className="flex flex-col gap-1">
-        <BackupButton />
+        <Link
+          href="/admin/settings"
+          aria-current={pathname === "/admin/settings" ? "page" : undefined}
+          className={`flex h-[46px] items-center gap-3 rounded-lg px-3 text-[16px] leading-6 font-medium transition-colors ${
+            pathname === "/admin/settings"
+              ? "bg-[#3a301b] text-admin-gold"
+              : "text-white hover:bg-admin-cardAlt"
+          }`}
+        >
+          <span className="shrink-0 text-admin-gold">
+            <GearIcon size={24} />
+          </span>
+          <span className="flex-1 truncate text-right">تنظیمات حساب</span>
+        </Link>
         <Link
           href="/"
           target="_blank"

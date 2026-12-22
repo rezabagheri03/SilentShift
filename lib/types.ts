@@ -22,6 +22,7 @@ export type Podcast = {
   published_at: string;
   updated_at?: string | null;
   created_at: string;
+  status: ArticleStatus;
   tags?: Tag[];
   chapters?: { id: number; title: string; start_seconds: number }[];
 };
@@ -46,6 +47,18 @@ export type Article = {
 };
 
 export type ArticleStatus = "published" | "draft" | "scheduled";
+
+export type AdminProfile = {
+  id: number;
+  username: string;
+  first_name: string | null;
+  last_name: string | null;
+  email: string | null;
+  avatar_url: string | null;
+  notify_panel: number;
+  notify_newsletter: number;
+  last_login_at: string | null;
+};
 
 export type Faq = { id: number; question: string; answer: string; sort_order: number };
 

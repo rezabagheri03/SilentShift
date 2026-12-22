@@ -20,11 +20,13 @@ export async function GET(req: NextRequest) {
   const subscribers = listSubscribers(safeLimit);
 
   const contactTotal = (db.prepare("SELECT COUNT(*) AS n FROM contact_messages").get() as { n: number }).n;
+  const unreadTotal = (db.prepare("SELECT COUNT(*) AS n FROM contact_messages WHERE is_read = 0").get() as { n: number }).n;
   const subscriberTotal = (db.prepare("SELECT COUNT(*) AS n FROM newsletter_subscribers").get() as { n: number }).n;
 
   return ok({
     contact,
     subscribers,
+    stats: { total: contactTotal, unread: unreadTotal, read: contactTotal - unreadTotal },
     pagination: {
       page,
       limit: safeLimit,
